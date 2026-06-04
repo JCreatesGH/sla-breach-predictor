@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" font-family="system-ui,Segoe UI,Helvetica,sans-serif">
+  <rect width="800" height="400" fill="#0d1117"/>
+  <text x="28" y="42" font-size="20" font-weight="800" fill="#e6edf3">SLA Watch</text>
+  <text x="28" y="64" font-size="12.5" fill="#9aa4b2">Open tickets ranked by breach risk · true business-hours elapsed</text>
+  <g font-size="12.5">
+    <text x="28" y="98" fill="#7d8590">Ticket</text><text x="150" y="98" fill="#7d8590">Prio</text><text x="210" y="98" fill="#7d8590">SLA used</text><text x="470" y="98" fill="#7d8590">Remaining</text><text x="580" y="98" fill="#7d8590">Status</text><text x="720" y="98" fill="#7d8590">Score</text>
+    <line x1="28" y1="108" x2="772" y2="108" stroke="#21262d"/>
+    <!-- rows -->
+    <g transform="translate(0,134)"><text x="28" fill="#e6edf3" font-weight="700">INC0481</text><text x="150" fill="#c9d1d9">P1</text><rect x="210" y="-9" width="160" height="9" rx="4" fill="#21262d"/><rect x="210" y="-9" width="160" height="9" rx="4" fill="#f85149"/><text x="380" fill="#c9d1d9">142%</text><text x="470" fill="#f85149">-84m</text><rect x="580" y="-12" width="62" height="17" rx="9" fill="#f85149"/><text x="611" y="0" fill="#04130d" text-anchor="middle" font-size="10.5">breached</text><text x="720" fill="#e6edf3">98.8</text></g>
+    <g transform="translate(0,168)"><text x="28" fill="#e6edf3" font-weight="700">REQ1190</text><text x="150" fill="#c9d1d9">P2</text><rect x="210" y="-9" width="160" height="9" rx="4" fill="#21262d"/><rect x="210" y="-9" width="150" height="9" rx="4" fill="#fb8500"/><text x="380" fill="#c9d1d9">94%</text><text x="470" fill="#fb8500">12m</text><rect x="580" y="-12" width="62" height="17" rx="9" fill="#fb8500"/><text x="611" y="0" fill="#fff" text-anchor="middle" font-size="10.5">critical</text><text x="720" fill="#e6edf3">88.0</text></g>
+    <g transform="translate(0,202)"><text x="28" fill="#e6edf3" font-weight="700">INC0502</text><text x="150" fill="#c9d1d9">P2</text><rect x="210" y="-9" width="160" height="9" rx="4" fill="#21262d"/><rect x="210" y="-9" width="130" height="9" rx="4" fill="#d29922"/><text x="380" fill="#c9d1d9">81%</text><text x="470" fill="#d29922">57m</text><rect x="580" y="-12" width="62" height="17" rx="9" fill="#d29922"/><text x="611" y="0" fill="#04130d" text-anchor="middle" font-size="10.5">at risk</text><text x="720" fill="#e6edf3">71.4</text></g>
+    <g transform="translate(0,236)"><text x="28" fill="#e6edf3" font-weight="700">REQ1204</text><text x="150" fill="#c9d1d9">P3</text><rect x="210" y="-9" width="160" height="9" rx="4" fill="#21262d"/><rect x="210" y="-9" width="74" height="9" rx="4" fill="#3fb950"/><text x="380" fill="#c9d1d9">46%</text><text x="470" fill="#3fb950">162m</text><rect x="580" y="-12" width="40" height="17" rx="9" fill="#3fb950"/><text x="600" y="0" fill="#04130d" text-anchor="middle" font-size="10.5">ok</text><text x="720" fill="#e6edf3">29.9</text></g>
+  </g>
+  <rect x="28" y="270" width="744" height="74" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="44" y="296" font-size="12" fill="#c9d1d9" font-family="SFMono-Regular,monospace">business_minutes_between() skips nights &amp; weekends — the calc everyone gets wrong</text>
+  <text x="44" y="318" font-size="12" fill="#c9d1d9" font-family="SFMono-Regular,monospace">risk score weights % SLA used × priority, +10 if unassigned</text>
+  <text x="44" y="336" font-size="12" fill="#3fb950" font-family="SFMono-Regular,monospace">✓ 11 tests · works with ServiceNow / Jira / any queue</text>
+</svg>
