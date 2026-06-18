@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from typing import List
-from .model import Ticket, BusinessHours, business_minutes_between
+from .model import Ticket, BusinessHours, business_minutes_between, add_business_minutes
 
 
 @dataclass
@@ -16,10 +16,18 @@ class Assessment:
     pct_used: float
     score: float             # 0..100
     status: str              # breached | critical | at_risk | ok
+    breach_at: datetime      # wall-clock time the SLA is/was exhausted
 
     @property
     def breached(self) -> bool:
         return self.remaining < 0
+
+    def to_dict(self) -> dict:
+        return {
+            "ticket_id": self.ticket_id, "priority": self.priority, "elapsed": self.elapsed,
+            "budget": self.budget, "remaining": self.remaining, "pct_used": self.pct_used,
+            "score": self.score, "status": self.status, "breach_at": self.breach_at.isoformat(),
+        }
 
 
 def risk_score(pct_used: float, priority: int, unassigned: bool) -> float:
@@ -46,8 +54,9 @@ def assess(ticket: Ticket, now: datetime, bh: BusinessHours = BusinessHours()) -
         status = "at_risk"
     else:
         status = "ok"
+    breach_at = add_business_minutes(ticket.opened_at, ticket.sla_minutes, bh)
     return Assessment(ticket.id, ticket.priority, elapsed, ticket.sla_minutes,
-                      remaining, round(pct * 100, 1), score, status)
+                      remaining, round(pct * 100, 1), score, status, breach_at)
 
 
 def rank(tickets: List[Ticket], now: datetime, bh: BusinessHours = BusinessHours()) -> List[Assessment]:

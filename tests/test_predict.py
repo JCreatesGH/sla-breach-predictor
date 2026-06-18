@@ -38,6 +38,13 @@ def test_rank_orders_by_score_and_skips_resolved():
     assert all(a.ticket_id != "done" for a in ranked)
 
 
+def test_breach_at_predicted():
+    # Opened Mon 9:00 with a 120-min SLA -> breach at Mon 11:00.
+    a = assess(t("INC1", 1, 9, 120), NOW, BH)
+    assert a.breach_at == datetime(2026, 6, 1, 11, 0)
+    assert a.to_dict()["breach_at"] == "2026-06-01T11:00:00"
+
+
 def test_dashboard_html_renders():
     from slawatch.dashboard import render_html
     ranked = rank([t("hot", 1, 9, 120), t("calm", 4, 14, 600)], NOW, BH)

@@ -4,13 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "slawatch"
-version = "0.1.0"
-description = "Rank support tickets by SLA-breach risk using true business-hours elapsed time."
+version = "0.2.0"
+description = "Rank support tickets by SLA-breach risk and predict breach times using true business-hours elapsed time."
 readme = "README.md"
 authors = [{ name = "Joshua John", email = "josh202@gmail.com" }]
 requires-python = ">=3.8"
 license = { text = "MIT" }
 keywords = ["sla", "support", "servicenow", "itsm", "tickets", "business-hours"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+slawatch = "slawatch.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
